@@ -4,8 +4,27 @@
 25 563 197 связей, расчёт на GPU через GeNN. Всё, что влияет на расчёт, задаётся в панели
 или файле эксперимента (`experiments/*.yaml`).
 
+## Установка
+
+Нужны Linux, видеокарта NVIDIA, CUDA toolkit 12 (`nvcc`) и Python 3.12.
+
+    python3.12 -m venv .venv
+    source .venv/bin/activate
+    source env.sh
+    pip install -e .
+    python scripts/get_data.py
+
+`env.sh` говорит GeNN, где CUDA и каким компилятором её собирать (g++-13: gcc 15 для CUDA 12.4
+слишком новый). Если у вас CUDA или gcc в другом месте, поправьте его. `pip` соберёт GeNN 5.4.0
+из исходников.
+
+`get_data.py` скачивает коннектом MaleCNS v1.0 с сервера Janelia (около 1,1 ГБ), сверяет файлы
+по SHA-256 и собирает граф в `data/derived`: нейроны со статусом Traced и все связи между ними,
+без порогов. Уже скачанные файлы повторно не качаются.
+
 ## Запуск
 
+    source .venv/bin/activate
     source env.sh
     python web/server.py
 
@@ -25,7 +44,8 @@
     experiments/         настройки по умолчанию для новой модели
     library/             ваши модели и их прогоны
     web/                 сервер и панель
-    data/                коннектом, в git не кладётся
+    scripts/get_data.py  скачивание коннектома и сборка графа
+    data/                коннектом и сборки, в git не кладутся
 
 `../ref` это исходный проект Fly.exe, он только для справки. Часть логики ядра взята оттуда,
 поэтому код распространяется под GPL-2.0-or-later. Данные MaleCNS: CC-BY.

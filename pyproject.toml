@@ -1,6 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "muha"
 version = "0.1.0"
 description = "Whole-CNS Drosophila simulator with an experiment panel"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy>=2.1,<3", "pyarrow>=18,<22", "pandas>=2.2", "fastapi>=0.116,<1", "uvicorn[standard]>=0.35,<1", "pyyaml>=6", "sympy>=1.13", "python-multipart>=0.0.9"]
+dependencies = ["numpy>=2.1,<3", "pyarrow>=18,<22", "pandas>=2.2", "fastapi>=0.116,<1", "uvicorn[standard]>=0.35,<1", "pyyaml>=6", "sympy>=1.13", "python-multipart>=0.0.9",
+                "pygenn @ https://github.com/genn-team/genn/archive/refs/tags/5.4.0.zip"]
+
+[tool.setuptools]
+packages = ["core"]
