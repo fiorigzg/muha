@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import shutil
+import socket
 import sys
 import tempfile
 import time
@@ -416,4 +417,12 @@ def index() -> Response:
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=7870, log_level="warning")
+    # The socket is bound here, so "Готово" is printed only once the panel can really be opened.
+    sock = socket.socket()
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        sock.bind(("127.0.0.1", 7870))
+    except OSError:
+        sys.exit("Порт 7870 занят: панель, видимо, уже запущена в другом терминале")
+    print("Готово: http://127.0.0.1:7870", flush=True)
+    uvicorn.Server(uvicorn.Config(app, log_level="warning")).run(sockets=[sock])
