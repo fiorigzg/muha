@@ -1,0 +1,20 @@
+name: Izhikevich
+title: Модель Ижикевича
+description: Две переменные дают разные режимы, включая пачки спайков. Значения стандартные, для мухи не подобраны.
+state:
+  - {name: V, init: c, unit: мВ, label: Мембранный потенциал}
+  - {name: u, init: b * c, unit: мВ/мс, label: Восстановление}
+params:
+  - {name: a, value: 0.02, unit: 1/мс, label: Скорость восстановления}
+  - {name: b, value: 0.2, unit: "", label: Чувствительность восстановления}
+  - {name: c, value: -65, unit: мВ, label: Потенциал после спайка}
+  - {name: d, value: 8, unit: мВ/мс, label: Скачок восстановления}
+  - {name: Vpeak, value: 30, unit: мВ, label: Вершина спайка}
+equations:
+  V: 0.04 * V**2 + 5 * V + 140 - u + I
+  u: a * (b * V - u)
+threshold: V >= Vpeak
+reset:
+  V: c
+  u: u + d
+method: euler

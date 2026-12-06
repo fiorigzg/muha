@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мозг мухи</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <section class="panel settings" aria-label="Настройки">
+    <button class="crumb" id="crumb" title="Открыть библиотеку моделей"></button>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="s-body" id="s-body"></div>
+    <div class="s-foot" id="s-foot"></div>
+  </section>
+  <section class="brain" aria-label="Мозг">
+    <canvas id="brain"></canvas><canvas id="overlay"></canvas>
+    <div class="tip" id="brain-tip" hidden></div>
+    <p class="caption" id="caption"></p>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div class="edge-key" id="edge-key" hidden><span><i class="k exc"></i>возбуждает</span><span><i class="k inh"></i>тормозит</span><span><i class="k unk"></i>неизвестно</span></div>
+  </section>
+  <section class="panel timeline" aria-label="Таймлайн">
+    <div class="t-bar" id="t-bar"></div>
+    <div class="t-canvas"><canvas id="chart"></canvas><div class="tip" id="chart-tip" hidden></div></div>
+  </section>
+  <section class="panel info" aria-label="Информация">
+    <div class="search"><input id="q" type="search" autocomplete="off" placeholder="поиск нейрона: тип или bodyId" aria-label="Найти нейрон по типу или bodyId"><div class="results" id="results" hidden></div></div>
+    <div class="i-body" id="info"></div>
+  </section>
+</div>
+<script src="/static/vendor/katex/katex.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

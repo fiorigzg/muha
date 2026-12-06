@@ -1,0 +1,21 @@
+name: Базовый опыт
+note: Механосенсорные нейроны антенн JO-F получают стимул на 345 мс, затем смотрим, гаснет ли активность.
+model: lif
+param_overrides: []
+initial: []
+simulation: {dt_ms: 0.1, duration_ms: 1000, seed: 1, noise_sd: 0}
+synapses:
+  mv_per_contact: 0.275
+  tau_ms: 5
+  delay_ms: 0.1
+  refractory_ms: 2.2
+  clear_on_spike: true
+  inhibitory_gain: 1
+  unresolved: zero
+  transmitters: {acetylcholine: 1, dopamine: 1, octopamine: 1, serotonin: 1, gaba: -1, glutamate: -1}
+  edits: []
+  shuffle: false
+stimuli:
+  - {label: JO-F, select: {types: [JO-FV, JO-FD1, JO-FD2]}, kind: poisson, value: 100, from_ms: 150, to_ms: 495}
+silence: []
+record: {frame_ms: 15, watch: []}

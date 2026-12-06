@@ -1,0 +1,16 @@
+name: LIF
+title: Интегрирование с утечкой
+description: Простейший спайковый нейрон. Копит сигнал, срабатывает на пороге и сбрасывается. Параметры как у Shiu et al. 2024.
+state:
+  - {name: V, init: Vrest, unit: мВ, label: Мембранный потенциал}
+params:
+  - {name: Vrest, value: -52, unit: мВ, label: Потенциал покоя}
+  - {name: Vreset, value: -52, unit: мВ, label: Потенциал после спайка}
+  - {name: Vthresh, value: -45, unit: мВ, label: Порог срабатывания}
+  - {name: tau_m, value: 20, unit: мс, label: Постоянная времени мембраны}
+equations:
+  V: (Vrest - V + I) / tau_m
+threshold: V >= Vthresh
+reset:
+  V: Vreset
+method: euler

@@ -1,0 +1,46 @@
+# Данные: коннектом, сборки GeNN, прогоны, логи сервера (2+ ГБ, в git не кладутся)
+/data/
+# Модели и прогоны пользователя
+/library/
+
+# Деплой на свой сервер
+/deploy/
+
+# Секреты
+*.htpasswd
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Окружение
+.venv/
+venv/
+
+# Код, который GeNN генерирует при сборке модели
+*_CODE/
+*_CODE_CUDA/
+*_CODE_CPU/
+
+# Логи и временное
+*.log
+*.tmp
+*.swp
+*~
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+name: AdaptiveLIF
+title: LIF с адаптацией
+description: Каждый спайк утомляет нейрон, и срабатывать становится труднее. Такая усталость нужна для ритмов.
+state:
+  - {name: V, init: Vrest, unit: мВ, label: Мембранный потенциал}
+  - {name: w, init: 0, unit: мВ, label: Адаптация}
+params:
+  - {name: Vrest, value: -52, unit: мВ, label: Потенциал покоя}
+  - {name: Vreset, value: -52, unit: мВ, label: Потенциал после спайка}
+  - {name: Vthresh, value: -45, unit: мВ, label: Порог срабатывания}
+  - {name: tau_m, value: 20, unit: мс, label: Постоянная времени мембраны}
+  - {name: tau_w, value: 200, unit: мс, label: Время восстановления}
+  - {name: b, value: 1, unit: мВ, label: Усталость от одного спайка}
+equations:
+  V: (Vrest - V - w + I) / tau_m
+  w: -w / tau_w
+threshold: V >= Vthresh
+reset:
+  V: Vreset
+  w: w + b
+method: euler
